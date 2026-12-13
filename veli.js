@@ -62,4 +62,13 @@
       ${plan.length ? '<ul class="liste">' + plan.map(p => `<li>${esc(p)}</li>`).join('') + '</ul>' : '<p class="soluk">Hazır konular tamamlandı; yeni konu eklendiğinde plan burada görünecek.</p>'}
     </div>
     <p class="soluk">Bu rapor yalnız çocuğunuzun bu uygulamadaki çalışmasını gösterir; sınav sonucu tahmini içermez.</p>`;
+  try {
+    const tg = await rpc('veli_telegram', { p_vtoken: t });
+    if (tg.acik) {
+      const k = document.createElement('div'); k.className = 'kart yazdirma';
+      k.innerHTML = tg.bagli ? '<b>Telegram bildirimleri açık</b><p class="soluk">Her akşam gün özeti, pazar günü haftalık rapor gelir. Kapatmak için bota /dur yazın.</p>'
+        : '<b>Bildirimleri telefonunuza alın</b><p class="soluk">Her akşam kısa bir gün özeti, pazar günü haftalık rapor. Ücretsizdir, telefon numaranız bizimle paylaşılmaz.</p><a href="' + esc(tg.baglanti) + '" target="_blank" rel="noopener"><button class="ana">Telegram bildirimlerini aç</button></a>';
+      $.insertBefore(k, $.children[3]);
+    }
+  } catch (e) {}
 })();
