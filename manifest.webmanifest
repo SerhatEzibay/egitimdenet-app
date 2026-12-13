@@ -1,0 +1,16 @@
+{
+  "name": "EğitimDenet",
+  "short_name": "EğitimDenet",
+  "description": "LGS matematik: konu konu ustalaş, unutmadan ilerle.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f5f6f8",
+  "theme_color": "#0e6b5c",
+  "lang": "tr",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
