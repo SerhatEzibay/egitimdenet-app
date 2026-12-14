@@ -58,7 +58,7 @@ document.addEventListener('visibilitychange', () => {
 /* ---------- Giriş ---------- */
 function girisEkrani(mesaj) {
   $.innerHTML = `
-    <div class="ust"><span class="marka">EğitimDenet</span></div>
+    <div class="ust"><span class="marka">eğitimde<b>net</b></span></div>
     <h1>Hoş geldin</h1>
     <p class="soluk">Sana verilen giriş kodunu ve 4 haneli PIN'i yaz.</p>
     <form id="gf" class="kart" autocomplete="off">
@@ -104,7 +104,7 @@ async function anaEkran() {
   const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
   const kurulum = kurulu ? '' : `<div class="kart"><h2 style="margin-top:0">Telefona kur</h2>${ios ? '<p class="soluk">Safari\'de alttaki Paylaş simgesine, sonra "Ana Ekrana Ekle"ye dokun. Mağaza gerekmez.</p>' : '<p class="soluk">Mağaza gerekmez. Ana ekrana ekleyince uygulama gibi tam ekran açılır.</p><button id="kur" style="width:100%">Ana ekrana ekle</button>'}</div>`;
   $.innerHTML = `
-    <div class="ust"><span class="marka">EğitimDenet</span><button class="duz" id="cikis">Çıkış</button></div>
+    <div class="ust"><span class="marka">eğitimde<b>net</b></span><button class="duz" id="cikis">Çıkış</button></div>
     <h1>Merhaba ${esc(d.ad)}</h1>
     <div class="sayilar">
       <div class="sayi"><b>${d.seri}</b><span>gün üst üste</span></div>
@@ -240,7 +240,7 @@ async function turEkrani(tur, konu) {
     }
     const h = Object.entries(r.hatalar || {});
     $.innerHTML = `
-      <div class="ust"><span class="marka">EğitimDenet</span></div>
+      <div class="ust"><span class="marka">eğitimde<b>net</b></span></div>
       <h1>${baslik}</h1>
       <div class="sayilar dort"><div class="sayi"><b>${r.dogru} / ${r.toplam}</b><span>doğru</span></div><div class="sayi"><b>${Math.round(Odak.toplamUzak / 1000)} sn</b><span>uygulama dışında</span></div></div>
       <div class="kart"><p>${metin}</p>${h.length ? '<h2>Hata türlerin</h2>' + h.map(([k, v]) => `<div class="satir"><span>${HATA_AD[k] || k}</span><b>${v}</b></div>`).join('') : ''}</div>

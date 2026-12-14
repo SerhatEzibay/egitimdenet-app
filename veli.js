@@ -32,7 +32,7 @@
   d.konular.filter(k => k.durum === 'ustalasti' && k.sonraki_tekrar).forEach(k => plan.push(`${k.baslik} tekrarı: ${new Date(k.sonraki_tekrar).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long' })}.`));
 
   $.innerHTML = `
-    <div class="ust"><span class="marka">EğitimDenet</span><button class="duz yazdirma" onclick="print()">Yazdır</button></div>
+    <div class="ust"><span class="marka">eğitimde<b>net</b></span><button class="duz yazdirma" onclick="print()">Yazdır</button></div>
     <h1>${esc(d.ad)} için haftalık rapor</h1>
     <p class="soluk">Son 7 gün · ${new Date(d.tarih).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
     <div class="kart oneri ${dikkat ? 'dikkat' : ''}"><b>Bu hafta siz ne yapın?</b><p>${esc(oneri)}</p></div>
