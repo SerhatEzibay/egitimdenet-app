@@ -41,10 +41,12 @@ const Odak = {
     if (this.kilit) { this.kilit.release().catch(() => {}); this.kilit = null; }
   }
 };
-document.addEventListener('visibilitychange', () => {
-  if (!Odak.aktif) return;
-  if (document.hidden) { Odak.gizlendi = Date.now(); document.querySelectorAll('video').forEach(v => v.pause()); return; }
-  if (!Odak.gizlendi) return;
+function odakAyril() {
+  if (!Odak.aktif || Odak.gizlendi) return;
+  Odak.gizlendi = Date.now(); document.querySelectorAll('video').forEach(v => v.pause());
+}
+function odakDon() {
+  if (!Odak.aktif || !Odak.gizlendi || document.hidden) return;
   const ms = Date.now() - Odak.gizlendi; Odak.gizlendi = 0;
   if (ms < 2000) return;
   Odak.toplamUzak += ms;
@@ -52,8 +54,17 @@ document.addEventListener('visibilitychange', () => {
   const sn = Math.round(ms / 1000);
   const sure = sn >= 60 ? Math.floor(sn / 60) + ' dk ' + (sn % 60) + ' sn' : sn + ' sn';
   perde.innerHTML = `<div class="perde" role="dialog" aria-modal="true"><div class="kart"><h1>Çalışmadan ayrıldın</h1><p>${sure} boyunca uygulama açık değildi. Bu süre haftalık veli raporunda görünür.</p><p class="soluk">Bildirimleri kapatıp devam edersen daha hızlı bitirirsin.</p><button class="ana" id="devamEt">Kaldığım yerden devam et</button></div></div>`;
-  document.getElementById('devamEt').onclick = () => { perde.innerHTML = ''; if (navigator.wakeLock && Odak.aktif) navigator.wakeLock.request('screen').then(k => { Odak.kilit = k; }).catch(() => {}); };
-});
+  document.getElementById('devamEt').onclick = () => {
+    perde.innerHTML = '';
+    const el = document.documentElement;
+    if (Odak.aktif && el.requestFullscreen && !document.fullscreenElement) el.requestFullscreen().catch(() => {});
+    if (navigator.wakeLock && Odak.aktif) navigator.wakeLock.request('screen').then(k => { Odak.kilit = k; }).catch(() => {});
+  };
+}
+// Telefonda uygulama arka plana geçince, bilgisayarda başka pencereye ya da programa geçilince (Alt+Tab) sayılır.
+document.addEventListener('visibilitychange', () => { document.hidden ? odakAyril() : odakDon(); });
+window.addEventListener('blur', odakAyril);
+window.addEventListener('focus', odakDon);
 
 /* ---------- Giriş ---------- */
 function girisEkrani(mesaj) {
